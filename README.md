@@ -26,17 +26,6 @@ The curriculum grew out of my M.Ed. in Education Technology and Instructional De
 
 The program has 37 sections, 12 practice activities numbered P1–P12, 7 downloadable reference items numbered R1–R7, and 16 scenario-based knowledge checks. It takes 230–315 minutes end to end, including the 12-item pre/post assessments at 15–20 minutes each.
 
-## Tech stack
-
-- **Framework:** React 18 + TypeScript (strict mode)
-- **Build:** Vite 5 with `vite-plugin-singlefile`, which produces a single `index.html` (no server required; works via `file://`)
-- **Styling:** Tailwind CSS 3 with a custom design system aligned to [ritchot.me](https://ritchot.me): Source Serif 4 / IBM Plex Sans / IBM Plex Mono typography, warm washi light mode and sumi dark mode on CSS-variable tokens, square hairline geometry, 4D competency color palette
-- **Charts:** Recharts (interactive data visualizations across Modules 1–2, the analytics dashboard, and the Behind-the-Build pages)
-- **Routing:** React Router v6 HashRouter (compatible with static hosting and `file://`)
-- **State:** React Context (`LearnerProgressContext`) with localStorage persistence
-- **Special:** `gpt-tokenizer` for the client-side tokenizer playground (Module 3), `jsPDF` for the completion profile PDF export (Module 4)
-- **Deployment:** Cloudflare Pages (static, no backend)
-
 ## Platform modes
 
 The platform supports two access modes, activated via URL parameter or keyboard shortcut and persisted in localStorage:
