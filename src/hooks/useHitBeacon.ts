@@ -9,8 +9,8 @@ import { useEffect } from 'react';
 // server and the file:// build have no endpoint to report to.
 const COURSE_PATH = '/courses/ai-literacy/';
 
-// The site's beacon also listens for scroll. Here a route change scrolls the
-// page itself (PlatformShell), and that would count a route nobody touched.
+// Scroll is left out, as in the site's beacon: a route change scrolls the page
+// itself (PlatformShell), and that would count a route nobody touched.
 // Pointer, wheel, key, and touch events cover every way a person scrolls.
 const EVENTS = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'] as const;
 
@@ -41,7 +41,9 @@ export function useHitBeacon(routePath: string): void {
     const stop = (): void => {
       for (const e of EVENTS) window.removeEventListener(e, send, true);
     };
-    function send(): void {
+    function send(event: Event): void {
+      // An event a script dispatches is not a person.
+      if (!event.isTrusted) return;
       stop();
       report(routePath);
     }
