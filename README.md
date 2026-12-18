@@ -5,7 +5,7 @@
 
 A four-module interactive learning platform that teaches AI literacy to mid-career knowledge workers. Built as a portfolio piece, it shows end-to-end L&D program development, from needs analysis and instructional design through custom platform engineering and Kirkpatrick evaluation architecture.
 
-Status: complete. The October 2026 update is the last planned update.
+Status: closed and archived. The October 2026 update was the last. The course stays live, and this repository is read-only.
 
 Live: [ritchot.me/courses/ai-literacy](https://ritchot.me/courses/ai-literacy/)
 
@@ -32,67 +32,6 @@ The platform supports two access modes, activated via URL parameter or keyboard 
 
 - **Learner** (default): sequential section gating, inline sources hidden until the learner turns them on, no dashboard access
 - **Portfolio** (`?portfolio=true` or Ctrl/Cmd+Shift+A): free navigation, inline sources shown by default, analytics dashboard at `/#/dashboard` with demo data by default and a live-data toggle
-
-## Getting started
-
-Prerequisites: Node.js 20+ (see `.nvmrc`) and npm.
-
-```
-git clone <repo-url>
-cd ai-literacy-platform
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
-
-## Build
-
-```
-npm run build
-```
-
-The build writes `dist/index.html` (a single file, ~4.6 MB ungzipped and ~1.9 MB gzipped) and the downloadable PDF sets: `dist/reference/` with 7 reference items, `dist/needs-analysis/` with 4, `dist/evaluation/` with 4, and `dist/build/` with 7.
-
-The single-file architecture means the entire platform (React app, fonts, styles, chart libraries) is inlined into one HTML file. This enables `file://` delivery with zero infrastructure, but it rules out code-splitting, which `vite-plugin-singlefile` does not support.
-
-## Project structure
-
-```
-src/
-├── dashboard/        Learning analytics dashboard (Component 4D)
-├── components/
-│   ├── shared/       Platform-wide components (SectionContainer, Citation,
-│   │                 KnowledgeCheck, LandingPage, PlatformShell, Sidebar)
-│   ├── assessment/   Pre/post assessment flow (items, results, growth view)
-│   └── reference/    R1–R7 reference panel components
-├── contexts/         React contexts (LearnerProgress, Analytics)
-├── data/             JSON datasets, citation registry, program structure,
-│                     pre/post assessment item banks
-├── hooks/            Custom hooks (useTheme, usePlatformMode, useCitations,
-│                     useChartTokens, useExpandableSet, useLocalStorage,
-│                     useReducedMotion, useSectionParam, useViewport)
-├── modules/
-│   ├── module1/      Data narratives, geographic scatter, adoption charts
-│   ├── module2/      Augmentation/automation dashboard, productivity dashboard
-│   ├── module3/      Tokenizer playground, next-token demo, context window sim
-│   └── module4/      Task decomposition, prompt reformulation, output verification,
-│                     iterative refinement, diligence statement, completion summary
-├── pages/            Standalone pages: needs-analysis, evaluation, and
-│                     Behind-the-Build artifact series, assessments, ThankYou
-├── styles/           Global CSS (variables, keyframes, utilities)
-└── utils/            Helpers (module-gating, chart-config, motion)
-```
-
-## Design decisions
-
-**Single-file build.** The platform must work when opened directly from disk over the `file://` protocol. This enables offline distribution and removes hosting as a dependency for portfolio reviewers. The tradeoff is ~700 KB of inlined font binaries (the self-hosted web faces plus the PDF exporter's TTF subsets) and no lazy-loading of route chunks.
-
-**No backend.** All state lives in localStorage. Analytics events are captured client-side and exportable as JSON/xAPI from the analytics dashboard. This keeps deployment to a single static file with zero ongoing infrastructure cost.
-
-**Sequential gating in Learner mode.** Sections unlock only when the preceding section is complete (scroll + interaction). This models the instructional design principle that each section builds on prior knowledge. Portfolio mode removes the gate for non-sequential reviewers.
-
-**Scenario-based assessment.** All knowledge checks use "Given this situation, what should you do?" stems rather than definitional recall. Feedback is consequence-based (each option leads to a realistic outcome) rather than correct/incorrect labels.
 
 ## Research corpus
 
@@ -141,6 +80,8 @@ This project uses a dual license:
 - **Content** (`licenses/LICENSE-CONTENT`): CC BY-NC-SA 4.0
 
 The competency taxonomy is adapted from Anthropic's [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) course (2025, CC BY-NC-SA 4.0; Copyright 2025 Rick Dakan, Joseph Feller, and Anthropic), which teaches the [4D AI Fluency Framework](https://ringling.libguides.com/ai/framework) (Dakan & Feller, 2025, CC BY-NC-ND 4.0). Commercial use of course content requires a separate agreement. Contact michael@ritchot.me.
+
+AI diligence: [DILIGENCE.md](DILIGENCE.md).
 
 ## Author
 
