@@ -5,7 +5,7 @@
 
 A four-module interactive learning platform that teaches AI literacy to mid-career knowledge workers. Built as a portfolio piece, it shows end-to-end L&D program development, from needs analysis and instructional design through custom platform engineering and Kirkpatrick evaluation architecture.
 
-Status: closed and archived. The October 2026 update was the last.
+Status: closed and archived. October 2026 marks the last update.
 
 Live: [ritchot.me/courses/ai-literacy](https://ritchot.me/courses/ai-literacy/)
 
